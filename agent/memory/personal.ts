@@ -1,5 +1,5 @@
 import { defineMemory } from "eve/memory";
-import { fileMemory } from "eve/memory/file";
+import { fileMemory, inMemory } from "eve/memory/file";
 import { byPrincipal } from "eve/memory/scope";
 import { currentConversation } from "../lib/conversation.ts";
 
@@ -9,6 +9,6 @@ import { currentConversation } from "../lib/conversation.ts";
 export default defineMemory({
   description:
     "Your private notes about the person you're talking with: their role, team, projects, and preferences. Only they see conversations that use it.",
-  provider: fileMemory(),
+  provider: fileMemory({ backend: inMemory() }),
   scope: (ctx) => (currentConversation(ctx)?.kind === "private" ? byPrincipal(ctx) : null),
 });
